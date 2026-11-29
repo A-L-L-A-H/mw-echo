@@ -10,7 +10,7 @@ type GDriveQuota = gdrive.GDriveQuota
 type GDriveClient = gdrive.GDriveClient
 
 var (
-	NewGDriveClient       = gdrive.NewGDriveClient
-	BuildGoogleAuthURL    = gdrive.BuildGoogleAuthURL
+	NewGDriveClient        = gdrive.NewGDriveClient
+	BuildGoogleAuthURL     = gdrive.BuildGoogleAuthURL
 	ExchangeGoogleAuthCode = gdrive.ExchangeGoogleAuthCode
 )
