@@ -1,21 +1,23 @@
 @import "tailwindcss";
+@import "@moonwitness/ui/styles/tokens.css";
+@import "@moonwitness/ui/styles/xv-primitives.css";
 
 @theme {
-  --color-ink-void: #08080c;
-  --color-halftone-dark: #13131d;
-  --color-halftone-raised: #1b1b2b;
-  --color-ink-edge: #2f2f46;
-  --color-comic-cream: #fff6de;
-  --color-ink-muted: #a6a2b8;
-  --color-riot-yellow: #ffe031;
-  --color-chaos-magenta: #ff2e88;
-  --color-arcade-cyan: #00f0ff;
-  --color-toxic-lime: #a3ff12;
-  --color-riot-crimson: #ff334b;
-  --font-display: "Archivo Black", Impact, "Arial Black", sans-serif;
-  --font-comic: "Bangers", "Archivo Black", Impact, cursive;
-  --font-sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  --color-ink-void: var(--mw-night);
+  --color-halftone-dark: var(--mw-night-soft);
+  --color-halftone-raised: var(--mw-night-raised);
+  --color-ink-edge: var(--mw-night-outline);
+  --color-comic-cream: var(--mw-paper-cream);
+  --color-ink-muted: var(--mw-ink-soft);
+  --color-riot-yellow: var(--mw-yellow);
+  --color-chaos-magenta: var(--mw-magenta);
+  --color-arcade-cyan: var(--mw-cyan);
+  --color-toxic-lime: var(--mw-success-readable, var(--mw-yellow));
+  --color-riot-crimson: var(--mw-error-readable, var(--mw-magenta));
+  --font-display: var(--mw-font-display);
+  --font-comic: var(--mw-font-grunge);
+  --font-sans: var(--mw-font-sans);
+  --font-mono: var(--mw-font-mono);
 }
 
 @keyframes riot-rec-blink {
