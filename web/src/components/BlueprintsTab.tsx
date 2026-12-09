@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Button } from '@moonwitness/ui';
 import {
   Boxes,
   Check,
@@ -205,24 +206,25 @@ export function BlueprintsTab({ onNotify }: BlueprintsTabProps) {
         tone="cyan"
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              disabled={sniffingUpstream}
-              onClick={() => void handleSniffUpstream()}
-              className="riot-btn inline-flex items-center gap-2 bg-[#ffe031] px-4 py-2 font-display text-xs text-[#08080c] uppercase hover:bg-[#a3ff12] disabled:opacity-50"
-            >
-              <Radar className={`h-4 w-4 ${sniffingUpstream ? 'animate-spin' : ''}`} />
-              {sniffingUpstream ? 'SNIFFING UPSTREAMS...' : 'SNIFF UPSTREAM CATALOGS'}
-            </button>
-            <button
-              type="button"
-              onClick={() => void loadBlueprints(searchQuery, sourceFilter, categoryFilter)}
-              className="riot-btn inline-flex items-center gap-1.5 bg-[#00f0ff] px-4 py-2 font-mono text-xs font-extrabold text-[#08080c]"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${loadingBlueprints ? 'animate-spin' : ''}`} />
-              REFRESH
-            </button>
-          </div>
+              <Button
+                variant="magenta"
+                size="sm"
+                disabled={sniffingUpstream}
+                onClick={handleSniffUpstream}
+              >
+                <Radar className={`h-4 w-4 ${sniffingUpstream ? 'animate-spin' : ''}`} />
+                {sniffingUpstream ? 'SNIFFING UPSTREAMS...' : 'SNIFF UPSTREAM CATALOGS'}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => loadBlueprints(searchQuery, sourceFilter, categoryFilter)}
+                disabled={loadingBlueprints}
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${loadingBlueprints ? 'animate-spin' : ''}`} />
+                REFRESH
+              </Button>
+            </div>
         }
       />
 
