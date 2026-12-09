@@ -366,7 +366,7 @@ ORDER BY created_at DESC, id ASC`)
 	if err != nil {
 		return nil, err
 	}
-	defer rowsResult.Close()
+	defer func() { _ = rowsResult.Close() }()
 
 	channelsList := make([]ChannelRecord, 0)
 	for rowsResult.Next() {

@@ -717,7 +717,7 @@ func executeGrepSearch(ctx context.Context, workDir, pattern, targetPath string,
 		if openErr != nil {
 			return nil
 		}
-		defer fileHandle.Close()
+		defer func() { _ = fileHandle.Close() }()
 
 		probeBuf := make([]byte, 512)
 		probeLen, _ := fileHandle.Read(probeBuf)

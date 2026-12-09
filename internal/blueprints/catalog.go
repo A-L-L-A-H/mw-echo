@@ -346,7 +346,7 @@ LIMIT ?`, strings.Join(clauses, " AND "))
 
 func buildFTSQuery(raw string) string {
 	tokens := strings.FieldsFunc(raw, func(ch rune) bool {
-		return !(ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9' || ch == '_')
+		return (ch < 'a' || ch > 'z') && (ch < 'A' || ch > 'Z') && (ch < '0' || ch > '9') && (ch != '_')
 	})
 	if len(tokens) == 0 {
 		return ""

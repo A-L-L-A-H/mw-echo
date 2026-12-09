@@ -132,7 +132,7 @@ LIMIT ?`, limit)
 	if err != nil {
 		return EntityGraph{}, err
 	}
-	defer evtRows.Close()
+	defer func() { _ = evtRows.Close() }()
 	for evtRows.Next() {
 		var id, title, primaryDomain, status string
 		if scanErr := evtRows.Scan(&id, &title, &primaryDomain, &status); scanErr != nil {

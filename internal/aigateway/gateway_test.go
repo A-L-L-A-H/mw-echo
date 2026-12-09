@@ -63,8 +63,8 @@ func TestRTKCompressionSavesOver25PercentTokens(t *testing.T) {
 	logBuilder.WriteString("index 1a2b3c4d..9e8f7a6b 100644\n")
 	logBuilder.WriteString("old mode 100644\nnew mode 100755\n")
 	for idx := 0; idx < 45; idx++ {
-		logBuilder.WriteString(fmt.Sprintf("\x1b[36m=== RUN   TestWorkerCase_%02d\x1b[0m\n", idx))
-		logBuilder.WriteString(fmt.Sprintf("\x1b[32m--- PASS: TestWorkerCase_%02d (0.00s)\x1b[0m\n", idx))
+		fmt.Fprintf(&logBuilder, "\x1b[36m=== RUN   TestWorkerCase_%02d\x1b[0m\n", idx)
+		fmt.Fprintf(&logBuilder, "\x1b[32m--- PASS: TestWorkerCase_%02d (0.00s)\x1b[0m\n", idx)
 	}
 	for idx := 0; idx < 25; idx++ {
 		logBuilder.WriteString("\x1b[33m2026-11-26T12:00:01Z INFO polling worker queue...\x1b[0m\n\n\n")

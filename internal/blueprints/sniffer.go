@@ -684,7 +684,7 @@ func (c *Catalog) httpGet(ctx context.Context, targetURL string, isGitHubAPI boo
 	if err != nil {
 		return nil, 0, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	limited := io.LimitReader(resp.Body, 16<<20)
 	body, readErr := io.ReadAll(limited)
