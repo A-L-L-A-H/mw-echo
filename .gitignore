@@ -8,3 +8,6 @@
 /blobs/
 .env
 web/node_modules/
+.plan/
+test-results/
+*.log

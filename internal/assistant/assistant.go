@@ -214,7 +214,7 @@ func (s *Service) buildWorkspaceSnapshot(ctx context.Context) string {
 	openTasks, _ := s.hub.ListTasks(ctx, "", "", "", "", 12)
 
 	var sb strings.Builder
-	sb.WriteString(fmt.Sprintf("HUB TELEMETRY: docs=%d tasks=%d storageObjects=%d\n", stats.DocsCount, stats.TasksCount, stats.StorageCount))
+	fmt.Fprintf(&sb, "HUB TELEMETRY: docs=%d tasks=%d storageObjects=%d\n", stats.DocsCount, stats.TasksCount, stats.StorageCount)
 	if s.hooks.GetGameSummary != nil {
 		if gameSummary := strings.TrimSpace(s.hooks.GetGameSummary(ctx)); gameSummary != "" {
 			sb.WriteString("RIOT RANK STATE: " + gameSummary + "\n")
@@ -223,7 +223,7 @@ func (s *Service) buildWorkspaceSnapshot(ctx context.Context) string {
 	if len(projects) > 0 {
 		sb.WriteString("PROJECTS:\n")
 		for _, proj := range projects {
-			sb.WriteString(fmt.Sprintf("- %s (%s): done=%d/%d (%.1f%%), docs=%d\n", proj.Slug, proj.Status, proj.DoneTasks, proj.TotalTasks, proj.ProgressPct, proj.DocsCount))
+			fmt.Fprintf(&sb, "- %s (%s): done=%d/%d (%.1f%%), docs=%d\n", proj.Slug, proj.Status, proj.DoneTasks, proj.TotalTasks, proj.ProgressPct, proj.DocsCount)
 		}
 	}
 	if len(openTasks) > 0 {
@@ -232,7 +232,7 @@ func (s *Service) buildWorkspaceSnapshot(ctx context.Context) string {
 			if t.Status == "done" {
 				continue
 			}
-			sb.WriteString(fmt.Sprintf("- [%s] (%s/%s) %s: %s\n", t.Code, t.Priority, t.Status, t.Project, t.Title))
+			fmt.Fprintf(&sb, "- [%s] (%s/%s) %s: %s\n", t.Code, t.Priority, t.Status, t.Project, t.Title)
 		}
 	}
 	return sb.String()

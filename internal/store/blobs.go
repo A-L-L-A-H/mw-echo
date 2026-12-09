@@ -20,7 +20,7 @@ func (s *HubStore) blobFilePath(digest string) (string, error) {
 		return "", errors.New("invalid blob digest")
 	}
 	for _, ch := range digest {
-		if !((ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f')) {
+		if (ch < '0' || ch > '9') && (ch < 'a' || ch > 'f') {
 			return "", errors.New("non-hex blob digest")
 		}
 	}

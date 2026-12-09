@@ -15,12 +15,12 @@ func TestSearchWorkspaceSymbolsAndToolRegistration(t *testing.T) {
 	workspace := t.TempDir()
 
 	files := map[string]string{
-		"pkg/auth.go":                    "package pkg\ntype TokenVerifier struct{}\nfunc VerifyRS256Token() error { return nil }\n",
-		"web/client.ts":                  "export interface FleetStatus { ok: boolean }\nexport async function fetchFleetStatus() {}\n",
-		"crate/lib.rs":                   "pub struct MeshNode {}\npub fn connect_mesh_node() {}\n",
-		"scripts/audit.py":               "class AuditRunner:\n    pass\ndef run_audit():\n    return True\n",
-		"node_modules/ignored/skip.ts":   "export function ShouldNeverAppear() {}\n",
-		"vendor/ignored/skip.go":         "package ignored\nfunc VendorShouldNeverAppear() {}\n",
+		"pkg/auth.go":                  "package pkg\ntype TokenVerifier struct{}\nfunc VerifyRS256Token() error { return nil }\n",
+		"web/client.ts":                "export interface FleetStatus { ok: boolean }\nexport async function fetchFleetStatus() {}\n",
+		"crate/lib.rs":                 "pub struct MeshNode {}\npub fn connect_mesh_node() {}\n",
+		"scripts/audit.py":             "class AuditRunner:\n    pass\ndef run_audit():\n    return True\n",
+		"node_modules/ignored/skip.ts": "export function ShouldNeverAppear() {}\n",
+		"vendor/ignored/skip.go":       "package ignored\nfunc VendorShouldNeverAppear() {}\n",
 	}
 	for relPath, content := range files {
 		fullPath := filepath.Join(workspace, filepath.FromSlash(relPath))

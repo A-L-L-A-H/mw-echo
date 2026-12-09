@@ -727,15 +727,7 @@ func (m *Manager) handleUIListChats(c echo.Context) error {
 	}
 	formatted := make([]uiChatRecord, 0, len(chats))
 	for _, chat := range chats {
-		formatted = append(formatted, uiChatRecord{
-			DeviceID:        chat.DeviceID,
-			JID:             chat.JID,
-			Name:            chat.Name,
-			Archived:        chat.Archived,
-			UnreadCount:     chat.UnreadCount,
-			LastMessage:     chat.LastMessage,
-			LastMessageTime: chat.LastMessageTime,
-		})
+		formatted = append(formatted, uiChatRecord(chat))
 	}
 	return c.JSON(http.StatusOK, map[string]any{"chats": formatted, "count": len(formatted)})
 }
@@ -753,18 +745,7 @@ func (m *Manager) handleUIListMessages(c echo.Context) error {
 	}
 	formatted := make([]uiMessageRecord, 0, len(messages))
 	for _, msg := range messages {
-		formatted = append(formatted, uiMessageRecord{
-			ID:            msg.ID,
-			DeviceID:      msg.DeviceID,
-			ChatJID:       msg.ChatJID,
-			SenderJID:     msg.SenderJID,
-			FromMe:        msg.FromMe,
-			MsgType:       msg.MsgType,
-			Body:          msg.Body,
-			MediaObjectID: msg.MediaObjectID,
-			Status:        msg.Status,
-			Timestamp:     msg.Timestamp,
-		})
+		formatted = append(formatted, uiMessageRecord(msg))
 	}
 	return c.JSON(http.StatusOK, map[string]any{"messages": formatted, "count": len(formatted)})
 }

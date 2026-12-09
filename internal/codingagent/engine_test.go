@@ -665,7 +665,7 @@ func TestHTTPRoutesEndToEndAndSSE(t *testing.T) {
 	if err != nil || sseResp.StatusCode != http.StatusOK {
 		t.Fatalf("GET /events failed: err=%v", err)
 	}
-	defer sseResp.Body.Close()
+	defer func() { _ = sseResp.Body.Close() }()
 
 	sseReader := bufio.NewReader(sseResp.Body)
 	// Wait for initial ": connected" comment so subscription is active before posting async prompt.

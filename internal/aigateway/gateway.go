@@ -1528,9 +1528,12 @@ func (g *Gateway) handleStreamingChatCompletion(c echo.Context, agentHeader, rtk
 
 	var lastErr error
 	for _, candidate := range candidates {
-		if candidate.Kind != KindOpenAICompat && !(candidate.Kind == KindGemini && strings.Contains(strings.ToLower(candidate.BaseURL), "/openai")) {
+		useOpenAICompat := candidate.Kind == KindOpenAICompat ||
+			(candidate.Kind == KindGemini && strings.Contains(strings.ToLower(candidate.BaseURL), "/openai"))
+		if !useOpenAICompat {
 			continue
 		}
+
 		resolvedModel := pickProviderModel(candidate, effectiveModel)
 		attemptReq := outboundReq
 		attemptReq.Model = resolvedModel

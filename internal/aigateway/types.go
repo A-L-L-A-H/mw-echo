@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/A-L-L-A-H/mw-echo/internal/storage"
@@ -54,8 +53,6 @@ type Gateway struct {
 
 	GitHubAPIBase string
 	RawBase       string
-
-	mu sync.RWMutex
 }
 
 // Provider represents a sanitized AI provider configuration returned by the API.
